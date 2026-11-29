@@ -12,96 +12,140 @@
     <link rel="apple-touch-icon" sizes="72x72" href="img/icon72.png" />
     <link rel="apple-touch-icon" sizes="114x114" href="img/icon114.png" />
 
-    <title>Определение класса зоны по ПУЭ</title>
+    <title>Определение класса зоны по ПУЭ и ФЗ-123</title>
 
     <link rel="stylesheet" href="w3.css">
-    <script src="js/divs.js"></script>
+    <style>
+        .q { margin: 0; padding: 0; }
+    </style>
     <script src="js/controller.js"></script>
 </head>
 
 <body>
     <div class="w3-container w3-round w3-margin w3-teal w3-center">
-        <h3>Определение класса зоны по ПУЭ</h3>
+        <h3>Определение класса зоны по ПУЭ и ФЗ-123</h3>
     </div>
 
     <div id="divSubstance" class="w3-container w3-padding">
-        <p class="w3-large" style="margin: 0; padding: 0;"><u>Обращающиеся вещества и материалы:</u></p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbГаз" class="w3-radio" type="radio" name="substance" value="Газ" onchange="OnSubstanceChange()">
-            <label>горючий газ</label>
+        <p class="w3-large q"><u>Обращающиеся вещества и материалы:</u></p>
+        <p class="q">
+            <input id="rbГаз" class="w3-radio" type="radio" name="substance" value="Газ">
+            <label for="rbГаз">горючий газ</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbЛВЖ" class="w3-radio" type="radio" name="substance" value="ЛВЖ" onchange="OnSubstanceChange()">
-            <label>легковоспламеняющаяся жидкость</label>
+        <p class="q">
+            <input id="rbЛВЖ" class="w3-radio" type="radio" name="substance" value="ЛВЖ">
+            <label for="rbЛВЖ">легковоспламеняющаяся жидкость</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbГЖ" class="w3-radio" type="radio" name="substance" value="ГЖ" onchange="OnSubstanceChange()">
-            <label>горючая жидкость</label>
+        <p class="q">
+            <input id="rbГЖ" class="w3-radio" type="radio" name="substance" value="ГЖ">
+            <label for="rbГЖ">горючая жидкость</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbВзрПыль" class="w3-radio" type="radio" name="substance" value="ВзрПыль" onchange="OnSubstanceChange()">
-            <label>пыли или волокна с НКПВ<=65</label>
+        <p class="q">
+            <input id="rbВзрПыль" class="w3-radio" type="radio" name="substance" value="ВзрПыль">
+            <label for="rbВзрПыль">пыли или волокна с НКПВ &le; 65 г/м³</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbПожПыль" class="w3-radio" type="radio" name="substance" value="ПожПыль" onchange="OnSubstanceChange()">
-            <label>пыли или волокна с НКПВ>65</label>
+        <p class="q">
+            <input id="rbПожПыль" class="w3-radio" type="radio" name="substance" value="ПожПыль">
+            <label for="rbПожПыль">пыли или волокна с НКПВ &gt; 65 г/м³</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbТГМ" class="w3-radio" type="radio" name="substance" value="ТГМ" onchange="OnSubstanceChange()">
-            <label>твердые горючие вещества и материалы</label>
+        <p class="q">
+            <input id="rbТГМ" class="w3-radio" type="radio" name="substance" value="ТГМ">
+            <label for="rbТГМ">твердые горючие вещества и материалы</label>
+        </p>
+    </div>
+
+    <div id="divHeated" class="w3-container w3-padding" hidden>
+        <p class="w3-large q"><u>Горючая жидкость нагрета до температуры вспышки и выше:</u></p>
+        <p class="q">
+            <input id="rbНагретаДа" class="w3-radio" type="radio" name="heated" value="true">
+            <label for="rbНагретаДа">да</label>
+        </p>
+        <p class="q">
+            <input id="rbНагретаНет" class="w3-radio" type="radio" name="heated" value="false">
+            <label for="rbНагретаНет">нет</label>
         </p>
     </div>
 
     <div id="divZoneInRoom" class="w3-container w3-padding" hidden>
-        <p class="w3-large" style="margin: 0; padding: 0;"><u>Зона расположена:</u></p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbВПомещении" class="w3-radio" type="radio" name="zoneInRoom" onchange="OnZoneInRoomChange()">
-            <label>в помещении</label>
+        <p class="w3-large q"><u>Зона расположена:</u></p>
+        <p class="q">
+            <input id="rbВПомещении" class="w3-radio" type="radio" name="zoneInRoom" value="true">
+            <label for="rbВПомещении">в помещении</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbВнеПомещения" class="w3-radio" type="radio" name="zoneInRoom" onchange="OnZoneInRoomChange()">
-            <label>вне помещения</label>
+        <p class="q">
+            <input id="rbВнеПомещения" class="w3-radio" type="radio" name="zoneInRoom" value="false">
+            <label for="rbВнеПомещения">вне помещения (у наружных установок)</label>
+        </p>
+    </div>
+
+    <div id="divFuel" class="w3-container w3-padding" hidden>
+        <p class="q">
+            <input id="cbFuel" class="w3-check" type="checkbox">
+            <label for="cbFuel">вещество сжигается в качестве топлива</label>
         </p>
     </div>
 
     <div id="divCloudInNormal" class="w3-container w3-padding" hidden>
-        <p class="w3-large" style="margin: 0; padding: 0;"><u>Взрывоопасная смесь образуется:</u></p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbПриНормРаботе" class="w3-radio" type="radio" name="cloudInNormal" onchange="OnCloudInNormalChange()">
-            <label>при нормальной работе</label>
+        <p class="w3-large q"><u>Взрывоопасная смесь образуется:</u></p>
+        <p class="q">
+            <input id="rbПриНормРаботе" class="w3-radio" type="radio" name="cloudInNormal" value="true">
+            <label for="rbПриНормРаботе">при нормальной работе</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbПриАварии" class="w3-radio" type="radio" name="cloudInNormal" onchange="OnCloudInNormalChange()">
-            <label>только при аварии или нарушениях технологического процесса</label>
+        <p class="q">
+            <input id="rbПриАварии" class="w3-radio" type="radio" name="cloudInNormal" value="false">
+            <label for="rbПриАварии">только при аварии или нарушениях технологического процесса</label>
         </p>
     </div>
 
     <div id="divRoomFeature" class="w3-container w3-padding" hidden>
-        <p class="w3-large" style="margin: 0; padding: 0;"><u>Наличие особенностей:</u></p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbАммиак" class="w3-radio" type="radio" name="roomFeature" value="true" onchange="OnRoomFeatureChange()">
-            <label>вещество обладает резким запахом и НКПВ>=15% (например, аммиак)</label>
+        <p class="w3-large q"><u>Наличие особенностей:</u></p>
+        <p id="pАммиак" class="q">
+            <input id="rbАммиак" class="w3-radio" type="radio" name="roomFeature" value="Аммиак">
+            <label for="rbАммиак">газ обладает резким запахом и НКПВ &ge; 15 % (например, аммиак)</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbВодород" class="w3-radio" type="radio" name="roomFeature" value="true" onchange="OnRoomFeatureChange()">
-            <label>обращается газообразный водород и объем в.о.с. < 5% объема помещения</label>
+        <p id="pВодород" class="q">
+            <input id="rbВодород" class="w3-radio" type="radio" name="roomFeature" value="Водород">
+            <label for="rbВодород">обращается газообразный водород</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbЛаборатория" class="w3-radio" type="radio" name="roomFeature" value="true" onchange="OnRoomFeatureChange()">
-            <label>вещества применяются в малых количествах (например, лаборатории)</label>
+        <p class="q">
+            <input id="rbЛаборатория" class="w3-radio" type="radio" name="roomFeature" value="Лаборатория">
+            <label for="rbЛаборатория">вещества применяются в малых количествах (например, лаборатории)</label>
         </p>
-        <p style="margin: 0; padding: 0;">
-            <input id="rbNoFeature" class="w3-radio" type="radio" name="roomFeature" value="false" onchange="OnRoomFeatureChange()">
-            <label>нет особенностей</label>
+        <p class="q">
+            <input id="rbNoFeature" class="w3-radio" type="radio" name="roomFeature" value="Нет">
+            <label for="rbNoFeature">нет особенностей</label>
         </p>
     </div>
 
-    <div id="divResult" class="w3-card-4 w3-margin w3-round w3-pale-yellow w3-padding w3-large"></div>
+    <div id="divConditions" class="w3-container w3-padding" hidden>
+        <p class="w3-large q"><u>Выполняются условия:</u></p>
+        <p class="q">
+            <input id="cbVolume5" class="w3-check" type="checkbox">
+            <label for="cbVolume5">объем взрывоопасной смеси не более 5 % свободного объема помещения (для ПУЭ)</label>
+        </p>
+        <p class="q">
+            <input id="cbDp5" class="w3-check" type="checkbox">
+            <label for="cbDp5">расчетное избыточное давление взрыва не более 5 кПа (для ФЗ-123)</label>
+        </p>
+    </div>
+
+    <div id="divExhaust" class="w3-container w3-padding" hidden>
+        <p class="q">
+            <input id="cbExhaust" class="w3-check" type="checkbox">
+            <label for="cbExhaust">работы ведутся в вытяжных шкафах или под вытяжными зонтами</label>
+        </p>
+    </div>
+
+    <div id="divResult" class="w3-card-4 w3-margin w3-round w3-pale-yellow w3-padding w3-large" hidden></div>
 
     <div class="w3-blue-gray w3-padding w3-tiny">
         <a class="w3-hover-blue" target="_blank" href="https://www.elec.ru/library/direction/pue.html">Правила
-            устройства электроустановок</a>
-        <p class="w3-right-align">© Уральский институт ГПС МЧС России, 2022</p>
+            устройства электроустановок</a><br>
+        <a class="w3-hover-blue" target="_blank" href="https://www.consultant.ru/document/cons_doc_LAW_78699/">Федеральный
+            закон от 22.07.2008 № 123-ФЗ «Технический регламент о требованиях пожарной безопасности»</a><br>
+        СП 423.1325800.2018 «Электроустановки низковольтные зданий и сооружений. Правила проектирования во
+        взрывоопасных зонах»
+        <p class="w3-right-align">© Субачев С.В.</p>
     </div>
 </body>
 
